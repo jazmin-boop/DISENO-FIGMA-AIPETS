@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Pets — Sistema Interno | Vistas Completas para Figma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #0F9EDA;
+      --brand-hover: #0D8CC1;
+      --brand-tint: #ECFEFF;
+      --brand-border: #BAE6FD;
+      --canvas: #F8FAFC;
+      --card: #FFFFFF;
+      --subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --text-pri: #0F172A;
+      --text-sec: #475569;
+      --text-mut: #94A3B8;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --danger: #E11D48;
+      --danger-bg: #FFF1F2;
+      --violet: #7C3AED;
+      --violet-bg: #F5F3FF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #E2E8F0;
+      color: var(--text-pri);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .display {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      letter-spacing: -0.015em;
+    }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+    /* Screen wrapper (1440x900 desktop artboard) */
+    .artboard-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 1440px;
+    }
+    .artboard-label {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .artboard-label span {
+      background: var(--brand);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .screen {
+      width: 1440px;
+      min-height: 840px;
+      background: var(--canvas);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+      display: flex;
+    }
+
+    /* Login / OTP Screens */
+    .login-screen {
+      flex-direction: column;
+      background: linear-gradient(135deg, #EAF7FD 0%, #D2EFFB 50%, #A9E0F8 100%);
+    }
+    .login-header {
+      height: 64px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .login-main {
+      flex: 1;
+      padding: 48px 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;
+    }
+    .login-card {
+      width: 430px;
+      background: rgba(255,255,255,0.96);
+      border-radius: 28px;
+      padding: 30px 32px;
+      box-shadow: 0 25px 60px -15px rgba(15,158,218,0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .login-footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 12px 48px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-sec);
+    }
+
+    /* App Shell */
+    .sidebar {
+      width: 256px;
+      flex-shrink: 0;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--subtle); }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--brand-tint);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--brand);
+    }
+    .nav-title { font-size: 10px; font-weight: 700; color: var(--text-mut); text-transform: uppercase; letter-spacing: .06em; margin: 14px 8px 6px; }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .nav-item {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-item.active { background: var(--brand-tint); color: var(--brand); font-weight: 700; }
+    .nav-count {
+      font-size: 10px; padding: 2px 7px; border-radius: 999px; background: var(--subtle); color: var(--text-sec); font-weight: 700;
+    }
+    .nav-item.active .nav-count { background: #CFFAFE; color: var(--brand-hover); }
+    .user-box {
+      background: var(--subtle);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    /* Workspace */
+    .workspace {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .page-header {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .page-header h1 { font-size: 20px; font-weight: 800; color: var(--text-pri); }
+    .page-header p { font-size: 12px; color: var(--text-sec); margin-top: 2px; font-weight: 500; }
+
+    /* Toolbar */
+    .toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .input-box {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12px;
+      color: var(--text-mut);
+      min-width: 260px;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--text-sec); border-color: var(--border); }
+    .btn-tint { background: var(--brand-tint); color: var(--brand); border-color: var(--brand-border); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .badge-info { background: var(--brand-tint); color: var(--brand); border: 1px solid var(--brand-border); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-violet { background: var(--violet-bg); color: var(--violet); }
+
+    /* Grids & Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .split-pos { display: grid; grid-template-columns: 1fr 370px; gap: 16px; }
+    .split-med { display: grid; grid-template-columns: 1fr 400px; gap: 16px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 700; color: var(--text-pri); }
+    .card-sub { font-size: 11px; color: var(--text-mut); }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-label { font-size: 10px; font-weight: 700; color: var(--text-mut); text-transform: uppercase; letter-spacing: .05em; }
+    .kpi-val { font-family: "Plus Jakarta Sans", sans-serif; font-size: 26px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--text-sec); }
+    .kpi-icon { width: 46px; height: 46px; border-radius: 14px; background: var(--brand-tint); color: var(--brand); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      background: var(--subtle);
+      color: var(--text-sec);
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--subtle);
+      color: var(--text-sec);
+      vertical-align: middle;
+    }
+    td.pri { color: var(--text-pri); font-weight: 600; }
+    td.right, th.right { text-align: right; }
+
+    .otp-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+    .otp-box {
+      height: 44px; border-radius: 12px; background: var(--canvas); border: 1.5px solid var(--brand);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 11px; font-weight: 600; color: var(--text-sec); }
+    .kanban-item {
+      background: var(--canvas); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .row-kv {
+      display: flex; justify-content: space-between; align-items: center; padding: 8px 0;
+      border-bottom: 1px solid var(--subtle); font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 01. LOGIN PERSONAL -->
+  <section class="artboard-wrap" data-screen="01-Login-Personal">
+    <div class="artboard-label"><span>01</span> Login Personal (personal-login)</div>
+    <div class="screen login-screen">
+      <header class="login-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="btn btn-primary" style="border-radius:999px;padding:6px 14px;font-size:11px">La Perla</span>
+          <span style="font-size:12px;color:#475569">AI Pets Centro Veterinario · Portal de Gestión</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:#94A3B8">
+          <span>Acceso exclusivo para colaboradores</span>
+          <div class="brand-icon" style="width:32px;height:32px">+</div>
+        </div>
+      </header>
+      <main class="login-main">
+        <div class="login-card">
+          <div style="display:flex;justify-content:flex-end"><span class="badge badge-info">PERSONAL</span></div>
+          <div style="text-align:center">
+            <div class="brand-icon" style="width:64px;height:64px;margin:0 auto 10px;font-size:24px">+</div>
+            <h1 style="font-size:26px;font-weight:800">Portal Personal</h1>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Usuario o correo corporativo</span>
+            <div class="input-box">Ej: admin, counter, medico, groomer...</div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Contraseña</span>
+            <div class="input-box">••••••••</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#475569">
+            <span style="width:14px;height:14px;border-radius:4px;background:#0F9EDA;display:inline-block"></span>
+            <span>Mantener turno activo</span>
+          </div>
+          <div class="btn btn-primary" style="padding:12px">INICIAR SESIÓN →</div>
+          <div style="border-top:1px solid #F1F5F9;padding-top:12px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:10px;font-weight:700;color:#94A3B8;text-align:center">ACCESOS RÁPIDOS</span>
+            <div class="grid-3" style="gap:8px">
+              <div class="btn btn-tint">Admin</div>
+              <div class="btn btn-tint">Counter</div>
+              <div class="btn btn-tint">Médico</div>
+            </div>
+            <div class="grid-2" style="gap:8px">
+              <div class="btn btn-tint">Groomer</div>
+              <div class="btn btn-tint">Movilidad / Chofer</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="width:500px;padding:32px;border-radius:24px;background:rgba(255,255,255,0.92)">
+          <span class="badge badge-info" style="width:max-content">SISTEMA INTERNO · 5 ÁREAS INTEGRADAS</span>
+          <h2 style="font-size:26px;font-weight:800;line-height:1.25">Gestión Veterinaria Integral<br>Sede La Perla &amp; San Miguel</h2>
+          <p style="font-size:13px;color:#475569;line-height:1.6">Control unificado de recepción, caja POS, historias clínicas electrónicas, laboratorio, estética grooming y movilidad Pet Taxi.</p>
+        </div>
+      </main>
+      <footer class="login-footer">
+        <span>© 2026 AI Pets Centro Veterinario S.A.C. · Todos los derechos reservados.</span>
+        <span>Tipografía: Plus Jakarta Sans &amp; Inter</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 02. VERIFICACIÓN OTP -->
+  <section class="artboard-wrap" data-screen="02-Verificacion-OTP">
+    <div class="artboard-label"><span>02</span> Verificación OTP de 8 Dígitos</div>
+    <div class="screen login-screen">
+      <header class="login-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="btn btn-primary" style="border-radius:999px;padding:6px 14px;font-size:11px">La Perla</span>
+          <span style="font-size:12px;color:#475569">AI Pets Centro Veterinario · Verificación de Turno</span>
+        </div>
+        <div class="brand-icon" style="width:32px;height:32px">+</div>
+      </header>
+      <main class="login-main">
+        <div class="login-card">
+          <div style="text-align:center">
+            <div class="brand-icon" style="width:64px;height:64px;margin:0 auto 10px;font-size:24px">+</div>
+            <h1 style="font-size:26px;font-weight:800">Código OTP</h1>
+            <p style="font-size:12px;color:#475569;margin-top:4px">Ingresa el código de 8 dígitos para admin@aipets.pe</p>
+          </div>
+          <div style="background:#ECFEFF;border:1px solid #BAE6FD;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:10px;font-weight:700;color:#0F9EDA">CÓDIGO DE SEGURIDAD</div>
+              <div style="font-size:11px;color:#475569">Válido por 5 minutos</div>
+            </div>
+            <span style="background:#fff;border:1px solid #BAE6FD;border-radius:10px;padding:6px 12px;font-weight:800;color:#0F9EDA;font-size:13px" class="num">4 8 2 9 1 0 3 7</span>
+          </div>
+          <div class="otp-row">
+            <div class="otp-box">4</div><div class="otp-box">8</div><div class="otp-box">2</div><div class="otp-box">9</div>
+            <div class="otp-box">1</div><div class="otp-box">0</div><div class="otp-box">3</div><div class="otp-box">7</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px">
+            <span style="color:#475569">Expira en <strong class="num">04:52</strong></span>
+            <span style="color:#0F9EDA;font-weight:700">Reenviar código</span>
+          </div>
+          <div class="btn btn-primary" style="padding:12px">CONFIRMAR E INGRESAR</div>
+          <div class="btn btn-secondary">← Volver al login</div>
+        </div>
+        <div class="card" style="width:500px;padding:32px;border-radius:24px;background:rgba(255,255,255,0.92)">
+          <span class="badge badge-success" style="width:max-content">SEGURIDAD 2FA PERSONAL</span>
+          <h2 style="font-size:24px;font-weight:800">Control de Sesiones &amp; IP</h2>
+          <p style="font-size:13px;color:#475569;line-height:1.6">Cada acceso de personal queda registrado por sede, dispositivo y dirección IP para auditoría administrativa.</p>
+        </div>
+      </main>
+      <footer class="login-footer">
+        <span>© 2026 AI Pets Centro Veterinario S.A.C.</span><span>Verificación en dos pasos</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 03. ADMIN DASHBOARD EJECUTIVO -->
+  <section class="artboard-wrap" data-screen="03-Admin-Dashboard">
+    <div class="artboard-label"><span>03</span> Rol Administrador — Dashboard Ejecutivo</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Centro Veterinario</div></div></div>
+          <div class="nav-title">Módulos Admin</div>
+          <div class="nav-list">
+            <div class="nav-item active"><span>Dashboard</span></div>
+            <div class="nav-item"><span>Recepción</span></div>
+            <div class="nav-item"><span>Clientes</span></div>
+            <div class="nav-item"><span>Mascotas</span></div>
+            <div class="nav-item"><span>Caja</span></div>
+            <div class="nav-item"><span>Servicios</span><span class="nav-count">13</span></div>
+            <div class="nav-item"><span>Productos</span></div>
+            <div class="nav-item"><span>Personal</span><span class="nav-count">5</span></div>
+            <div class="nav-item"><span>Grooming</span></div>
+            <div class="nav-item"><span>Movilidad</span></div>
+            <div class="nav-item"><span>Sugerencias</span><span class="nav-count">4</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Administrador Activo</div><div style="font-size:11px;color:#475569">admin@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Dashboard Ejecutivo</h1><p>Panel Ejecutivo y Contable (Este Mes)</p></div>
+          <span class="badge badge-info">sábado, 12 de diciembre de 2026</span>
+        </div>
+        <div class="toolbar">
+          <div style="display:flex;gap:8px;align-items:center"><div class="input-box">Buscar en el panel ejecutivo...</div><div class="btn btn-secondary">Más filtros ▾</div></div>
+          <div style="display:flex;gap:8px"><div class="btn btn-secondary">Exportar PDF / CSV ▾</div><div class="btn btn-secondary">Opciones ▾</div></div>
+        </div>
+        <div class="grid-4">
+          <div class="kpi-card"><div><div class="kpi-label">Ingresos Totales</div><div class="kpi-val" style="color:#0F9EDA">S/ 28,450.00</div><div class="kpi-sub">+21.3% vs mes anterior</div></div><div class="kpi-icon">S/</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Egresos / Costos</div><div class="kpi-val" style="color:#D97706">S/ 5,920.00</div><div class="kpi-sub">Compras e insumos</div></div><div class="kpi-icon">-</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Ganancia Neta</div><div class="kpi-val" style="color:#059669">S/ 22,530.00</div><div class="kpi-sub">Margen neto: 79%</div></div><div class="kpi-icon">%</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Por Cobrar</div><div class="kpi-val">S/ 1,240.00</div><div class="kpi-sub">4 cuentas precargadas</div></div><div class="kpi-icon">!</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Evolución Mensual de Ingresos</div>
+            <div class="card-sub">Comparativo Agosto – Noviembre (S/)</div>
+            <table>
+              <thead><tr><th>Mes</th><th class="right">Órdenes</th><th class="right">Monto</th><th class="right">Variación</th></tr></thead>
+              <tbody>
+                <tr><td class="pri">Agosto</td><td class="right num">312</td><td class="right num">S/ 24,800.00</td><td class="right"><span class="badge badge-success">+9.4%</span></td></tr>
+                <tr><td class="pri">Septiembre</td><td class="right num">348</td><td class="right num">S/ 26,900.00</td><td class="right"><span class="badge badge-success">+14.2%</span></td></tr>
+                <tr><td class="pri">Octubre</td><td class="right num">389</td><td class="right num">S/ 29,450.00</td><td class="right"><span class="badge badge-success">+18.5%</span></td></tr>
+                <tr><td class="pri">Noviembre (Actual)</td><td class="right num">507</td><td class="right num">S/ 28,450.00</td><td class="right"><span class="badge badge-success">+21.3%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Actividad Reciente de Caja</div>
+            <div class="card-sub">Últimos movimientos por usuario y canal</div>
+            <table>
+              <thead><tr><th>Concepto</th><th>Responsable</th><th class="right">Monto</th></tr></thead>
+              <tbody>
+                <tr><td class="pri">Venta POS · NexGard + Baño</td><td>Lucía Paredes · Counter</td><td class="right num" style="color:#059669">+ S/ 113.00</td></tr>
+                <tr><td class="pri">Consulta Clínica · Maya</td><td>Dr. Carlos Mendoza</td><td class="right num" style="color:#059669">+ S/ 85.00</td></tr>
+                <tr><td class="pri">Corte de Raza · Kira</td><td>Carlos Ramos · Grooming</td><td class="right num" style="color:#059669">+ S/ 55.00</td></tr>
+                <tr><td class="pri">Compra Insumos Quirúrgicos</td><td>Proveedor VetSupply</td><td class="right num" style="color:#E11D48">- S/ 320.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 04. ADMIN PERSONAL, ASISTENCIA E IPS -->
+  <section class="artboard-wrap" data-screen="04-Admin-Personal">
+    <div class="artboard-label"><span>04</span> Rol Administrador — Personal, Asistencia e IPs</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Centro Veterinario</div></div></div>
+          <div class="nav-title">Módulos Admin</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Dashboard</span></div>
+            <div class="nav-item"><span>Recepción</span></div>
+            <div class="nav-item"><span>Clientes</span></div>
+            <div class="nav-item"><span>Mascotas</span></div>
+            <div class="nav-item"><span>Caja</span></div>
+            <div class="nav-item active"><span>Personal</span><span class="nav-count">5</span></div>
+            <div class="nav-item"><span>Grooming</span></div>
+            <div class="nav-item"><span>Movilidad</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Administrador Activo</div><div style="font-size:11px;color:#475569">admin@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Gestión y Auditoría de Personal</h1><p>Asistencia, dirección IP, metas de ganancia y planilla</p></div>
+          <div style="display:flex;gap:8px"><span class="badge badge-info">Asistencia</span><span class="badge badge-success">Ganancia</span><span class="badge badge-violet">Información</span></div>
+        </div>
+        <div class="grid-4">
+          <div class="kpi-card"><div><div class="kpi-label">Personal Total</div><div class="kpi-val">5</div><div class="kpi-sub">Equipo La Perla</div></div><div class="kpi-icon">5</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Activos Ahora</div><div class="kpi-val" style="color:#059669">4</div><div class="kpi-sub">En sesión activa</div></div><div class="kpi-icon">✓</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Planilla Mensual</div><div class="kpi-val">S/ 10,850.00</div><div class="kpi-sub">Sueldos base</div></div><div class="kpi-icon">S/</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Meta Cumplida</div><div class="kpi-val" style="color:#0F9EDA">3</div><div class="kpi-sub">Candidatos a bono</div></div><div class="kpi-icon">★</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Registro de Sesiones, IP y Productividad</div>
+          <table>
+            <thead><tr><th>Colaborador</th><th>Cargo / Área</th><th>Entrada / Salida</th><th>Ubicación / IP</th><th class="right">Cumplimiento</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="pri">Dr. Carlos Mendoza</td><td>Médico Veterinario</td><td class="num">08:45 AM · Activo</td><td class="num">192.168.1.14 · Consultorio 1</td><td class="right num">124%</td><td><span class="badge badge-success">En turno</span></td></tr>
+              <tr><td class="pri">Lucía Paredes</td><td>Counter / Caja POS</td><td class="num">08:50 AM · Activo</td><td class="num">192.168.1.10 · Counter-01</td><td class="right num">112%</td><td><span class="badge badge-success">En turno</span></td></tr>
+              <tr><td class="pri">Carlos Ramos</td><td>Groomer / Estilista</td><td class="num">09:00 AM · Activo</td><td class="num">192.168.1.22 · Sala Baños</td><td class="right num">108%</td><td><span class="badge badge-info">Atendiendo</span></td></tr>
+              <tr><td class="pri">Jorge Huamán</td><td>Chofer Pet Taxi</td><td class="num">08:30 AM · Activo</td><td class="num">190.237.48.112 · GPS Móvil</td><td class="right num">105%</td><td><span class="badge badge-warn">En ruta</span></td></tr>
+              <tr><td class="pri">Jazmín Soledad</td><td>Asistente Counter</td><td class="num">Ayer 09:00–18:08</td><td class="num">192.168.1.15 · Counter-02</td><td class="right num">91%</td><td><span class="badge badge-danger">Turno cerrado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 05. COUNTER VENTA POS -->
+  <section class="artboard-wrap" data-screen="05-Counter-POS">
+    <div class="artboard-label"><span>05</span> Rol Counter — Punto de Venta POS</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Counter La Perla</div></div></div>
+          <div class="nav-title">Operación Counter</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Dashboard</span><span class="nav-count">Live</span></div>
+            <div class="nav-item"><span>Sala de Espera</span><span class="nav-count">4</span></div>
+            <div class="nav-item"><span>Clientes</span><span class="nav-count">12</span></div>
+            <div class="nav-item"><span>Mascotas</span><span class="nav-count">18</span></div>
+            <div class="nav-item active"><span>Venta POS</span><span class="nav-count">POS</span></div>
+            <div class="nav-item"><span>Cuentas Activas</span><span class="nav-count">4</span></div>
+            <div class="nav-item"><span>Comprobantes</span></div>
+            <div class="nav-item"><span>Cuadre de Caja</span></div>
+            <div class="nav-item"><span>Servicios</span></div>
+            <div class="nav-item"><span>Productos / Inventario</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Lucía Paredes</div><div style="font-size:11px;color:#475569">counter@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="toolbar">
+          <div style="display:flex;gap:10px;align-items:center">
+            <span class="badge badge-info">BOLETA</span>
+            <div class="input-box" style="min-width:340px">Buscar productos o servicios por nombre o código...</div>
+          </div>
+          <span class="badge badge-success">CAJA ABIERTA · 09:00 AM – 06:00 PM</span>
+        </div>
+        <div class="split-pos">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:8px">
+              <span class="btn btn-primary" style="padding:7px 14px">TODAS</span>
+              <span class="btn btn-secondary" style="padding:7px 14px">ALIMENTOS</span>
+              <span class="btn btn-secondary" style="padding:7px 14px">ANTIPARASITARIO</span>
+              <span class="btn btn-secondary" style="padding:7px 14px">HIGIENE</span>
+              <span class="btn btn-secondary" style="padding:7px 14px">SERVICIOS</span>
+            </div>
+            <div class="grid-3">
+              <div class="card"><div class="card-title">NexGard Spectra 15-30kg</div><div class="card-sub">ANTIPARASITARIO · Stock: 14</div><div class="num" style="font-size:16px;color:#0F9EDA">S/ 78.00</div><div class="btn btn-tint">+ Agregar</div></div>
+              <div class="card"><div class="card-title">Baño Simple &amp; Secado</div><div class="card-sub">GROOMING · 45 min</div><div class="num" style="font-size:16px;color:#0F9EDA">S/ 35.00</div><div class="btn btn-tint">+ Agregar</div></div>
+              <div class="card"><div class="card-title">Canbo Adulto 15kg</div><div class="card-sub">ALIMENTOS · Stock: 8</div><div class="num" style="font-size:16px;color:#0F9EDA">S/ 165.00</div><div class="btn btn-tint">+ Agregar</div></div>
+              <div class="card"><div class="card-title">Consulta Médica General</div><div class="card-sub">CONSULTAS · La Perla</div><div class="num" style="font-size:16px;color:#0F9EDA">S/ 50.00</div><div class="btn btn-tint">+ Agregar</div></div>
+              <div class="card"><div class="card-title">Corte de Raza + Spa</div><div class="card-sub">GROOMING · 1h 30m</div><div class="num" style="font-size:16px;color:#0F9EDA">S/ 55.00</div><div class="btn btn-tint">+ Agregar</div></div>
+              <div class="card"><div class="card-title">Bravecto 10-20kg</div><div class="card-sub">ANTIPARASITARIO · Stock: 9</div><div class="num" style="font-size:16px;color:#0F9EDA">S/ 135.00</div><div class="btn btn-tint">+ Agregar</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Ticket de Venta · BOLETA</div>
+            <div class="card-sub">Cliente: MONICA MEJIA (DNI 73026590) · Maya</div>
+            <div class="row-kv"><span>NexGard Spectra 15-30kg (1x)</span><span class="num">S/ 78.00</span></div>
+            <div class="row-kv"><span>Baño Simple &amp; Secado (1x)</span><span class="num">S/ 35.00</span></div>
+            <div class="row-kv"><span>Consulta Médica General (1x)</span><span class="num">S/ 50.00</span></div>
+            <div style="padding-top:8px;font-size:12px;color:#475569;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between"><span>Op. Gravada</span><span class="num">S/ 138.14</span></div>
+              <div style="display:flex;justify-content:space-between"><span>IGV (18%)</span><span class="num">S/ 24.86</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;color:#0F172A;border-top:1px solid #E2E8F0;padding-top:8px"><span>TOTAL</span><span class="num">S/ 163.00</span></div>
+            </div>
+            <div class="btn btn-primary" style="padding:12px">COBRAR S/ 163.00 (F10)</div>
+            <div class="grid-2" style="gap:8px">
+              <div class="btn btn-secondary">Efectivo (F4)</div>
+              <div class="btn btn-secondary">Tarjeta / Yape</div>
+            </div>
+            <div class="btn btn-tint">Guardar como Precuenta</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 06. COUNTER CUADRE DE CAJA & COMPROBANTES -->
+  <section class="artboard-wrap" data-screen="06-Counter-Caja">
+    <div class="artboard-label"><span>06</span> Rol Counter — Cuadre de Caja &amp; Comprobantes</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Counter La Perla</div></div></div>
+          <div class="nav-title">Caja y Finanzas</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Venta POS</span></div>
+            <div class="nav-item"><span>Cuentas Activas</span><span class="nav-count">4</span></div>
+            <div class="nav-item"><span>Comprobantes</span></div>
+            <div class="nav-item"><span>Presupuestos</span></div>
+            <div class="nav-item active"><span>Cuadre de Caja</span></div>
+            <div class="nav-item"><span>Entradas y Salidas</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Lucía Paredes</div><div style="font-size:11px;color:#475569">counter@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Cuadre de Caja &amp; Comprobantes</h1><p>Control de apertura, cierre diario y comprobantes emitidos</p></div>
+          <span class="badge badge-success">CAJA ABIERTA · TURNO LA PERLA</span>
+        </div>
+        <div class="grid-4">
+          <div class="kpi-card"><div><div class="kpi-label">Fondo Apertura</div><div class="kpi-val">S/ 150.00</div><div class="kpi-sub">Inicio 09:00 AM</div></div><div class="kpi-icon">S/</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Efectivo en Caja</div><div class="kpi-val" style="color:#059669">S/ 1,420.00</div><div class="kpi-sub">14 cobros</div></div><div class="kpi-icon">$</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">POS / Yape / Plin</div><div class="kpi-val" style="color:#0F9EDA">S/ 1,890.00</div><div class="kpi-sub">18 cobros digitales</div></div><div class="kpi-icon">QR</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Total Cierre</div><div class="kpi-val" style="color:#059669">S/ 3,460.00</div><div class="kpi-sub">Diferencia: S/ 0.00</div></div><div class="kpi-icon">✓</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Comprobantes Emitidos</div>
+          <table>
+            <thead><tr><th>Comprobante</th><th>Cliente / Documento</th><th>Método de Pago</th><th class="right">Total</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="pri num">Boleta B003-004128</td><td>Monica Mejia · 73026590</td><td>EFECTIVO</td><td class="right num">S/ 163.00</td><td><span class="badge badge-success">EMITIDO</span></td></tr>
+              <tr><td class="pri num">Factura F003-000891</td><td>4 Perros La Perla · 20601122334</td><td>YAPE / PLIN</td><td class="right num">S/ 420.00</td><td><span class="badge badge-success">EMITIDO</span></td></tr>
+              <tr><td class="pri num">Nota Venta NV01-001204</td><td>Nelson Vilela · 41223344</td><td>TARJETA POS</td><td class="right num">S/ 180.00</td><td><span class="badge badge-success">EMITIDO</span></td></tr>
+              <tr><td class="pri num">Boleta B003-004127</td><td>Tania Agustini · 45889911</td><td>PENDIENTE</td><td class="right num">S/ 85.00</td><td><span class="badge badge-warn">PRECARGADA</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 07. COUNTER SALA DE ESPERA & AGENDA -->
+  <section class="artboard-wrap" data-screen="07-Sala-de-Espera">
+    <div class="artboard-label"><span>07</span> Rol Counter — Sala de Espera &amp; Recepción</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Counter La Perla</div></div></div>
+          <div class="nav-title">Recepción</div>
+          <div class="nav-list">
+            <div class="nav-item active"><span>Sala de Espera</span><span class="nav-count">4</span></div>
+            <div class="nav-item"><span>Sala de Baño</span></div>
+            <div class="nav-item"><span>Calendario</span></div>
+            <div class="nav-item"><span>Listado de Citas</span></div>
+            <div class="nav-item"><span>Recordatorios</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Lucía Paredes</div><div style="font-size:11px;color:#475569">counter@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Sala de Espera</h1><p>Recepción de Pacientes &amp; Orden de Llegada</p></div>
+          <span class="btn btn-primary">+ Agregar paciente a la sala de espera</span>
+        </div>
+        <div class="toolbar">
+          <div style="display:flex;gap:8px"><div class="input-box">Buscar cliente, paciente o médico...</div><div class="btn btn-secondary">Fecha: 12/12/2026</div><div class="btn btn-secondary">Más filtros ▾</div></div>
+          <div class="btn btn-secondary">Exportar ▾</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Cola de Atención en Vivo</div>
+          <table>
+            <thead><tr><th>Ingreso</th><th>Paciente / Propietario</th><th>Área</th><th>Profesional Asignado</th><th>Motivo</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="num">09:15 AM</td><td class="pri">Maya (Chihuahua) · Monica Mejia</td><td>Área Médica</td><td>Dr. Carlos Mendoza</td><td>Control Post-Op</td><td><span class="badge badge-info">En atención</span></td></tr>
+              <tr><td class="num">09:40 AM</td><td class="pri">Kira (Mestizo) · 4 Perros La Perla</td><td>Área de Baño</td><td>Carlos Ramos (Groomer)</td><td>Baño Spa Completo</td><td><span class="badge badge-warn">En espera</span></td></tr>
+              <tr><td class="num">10:05 AM</td><td class="pri">Rocky (Bulldog) · Nelson Vilela</td><td>Área Médica</td><td>Dra. Carla Paredes</td><td>Ecografía Abdominal</td><td><span class="badge badge-warn">En espera</span></td></tr>
+              <tr><td class="num">10:30 AM</td><td class="pri">Toby (Poodle) · Liliana Humala</td><td>Movilidad</td><td>Jorge Huamán (Chofer)</td><td>Retorno a domicilio</td><td><span class="badge badge-success">Atendido</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 08. CLIENTES & FICHA PROPIETARIO -->
+  <section class="artboard-wrap" data-screen="08-Clientes-Detalle">
+    <div class="artboard-label"><span>08</span> Rol Counter — Clientes &amp; Ficha de Propietario</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Counter La Perla</div></div></div>
+          <div class="nav-title">Pacientes y Tutores</div>
+          <div class="nav-list">
+            <div class="nav-item active"><span>Clientes / Tutores</span><span class="nav-count">12</span></div>
+            <div class="nav-item"><span>Mascotas</span><span class="nav-count">18</span></div>
+            <div class="nav-item"><span>Venta POS</span></div>
+            <div class="nav-item"><span>Cuentas Activas</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Lucía Paredes</div><div style="font-size:11px;color:#475569">counter@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Ficha de Propietario · Monica Jessenia Mejia</h1><p>DNI: 73026590 · Teléfono: 983 621 167 · San Miguel</p></div>
+          <div style="display:flex;gap:8px"><span class="btn btn-secondary">← Volver</span><span class="btn btn-primary">Guardar Cambios</span></div>
+        </div>
+        <div class="split-med">
+          <div class="card">
+            <div class="card-title">Datos Generales del Tutor</div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field-group"><span class="field-label">Nombres</span><div class="input-box">MONICA JESSENIA</div></div>
+              <div class="field-group"><span class="field-label">Apellidos</span><div class="input-box">MEJIA DE LOAYZA</div></div>
+              <div class="field-group"><span class="field-label">Documento (DNI)</span><div class="input-box num">73026590</div></div>
+              <div class="field-group"><span class="field-label">Celular WhatsApp</span><div class="input-box num">+51 983621167</div></div>
+            </div>
+            <div class="field-group"><span class="field-label">Dirección</span><div class="input-box">Av. Precursores 258 · San Miguel, Lima</div></div>
+            <div class="card-title" style="margin-top:8px">Consentimientos &amp; Documentos</div>
+            <table>
+              <thead><tr><th>Documento</th><th>Mascota</th><th>Fecha</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td class="pri">Consentimiento Quirúrgico</td><td>Maya</td><td class="num">11/11/2026</td><td><span class="badge badge-success">Firmado</span></td></tr>
+                <tr><td class="pri">Autorización Anestesia</td><td>Maya</td><td class="num">11/11/2026</td><td><span class="badge badge-success">Firmado</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Mascotas Asociadas (1)</div>
+            <div class="kanban-item">
+              <div style="display:flex;justify-content:space-between"><strong>Maya · HC #049</strong><span class="badge badge-info">CANINO</span></div>
+              <span style="font-size:12px;color:#475569">Chihuahua · Hembra · 6 años · 3.2 kg</span>
+              <span class="badge badge-success" style="width:max-content">Esterilizada · Vacunas al día</span>
+            </div>
+            <div class="card-title" style="margin-top:6px">Resumen Comercial</div>
+            <div class="row-kv"><span>Total Consumido</span><strong class="num">S/ 1,480.00</strong></div>
+            <div class="row-kv"><span>Deuda Pendiente</span><strong class="num" style="color:#059669">S/ 0.00</strong></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 09. MASCOTAS E INVENTARIO -->
+  <section class="artboard-wrap" data-screen="09-Inventario-Proveedores">
+    <div class="artboard-label"><span>09</span> Rol Counter / Admin — Inventario, Lotes &amp; Proveedores</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Almacén &amp; Compras</div></div></div>
+          <div class="nav-title">Productos e Inventario</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Catálogo Productos</span></div>
+            <div class="nav-item active"><span>Inventario &amp; Lotes</span></div>
+            <div class="nav-item"><span>Proveedores</span></div>
+            <div class="nav-item"><span>Órdenes de Compra</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Lucía Paredes</div><div style="font-size:11px;color:#475569">counter@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Control de Inventario &amp; Vencimientos</h1><p>Stock por lote, alertas de reposición y proveedores</p></div>
+          <div style="display:flex;gap:8px"><span class="btn btn-secondary">Importar Excel</span><span class="btn btn-primary">+ Nuevo Producto</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Stock Activo y Próximos Vencimientos</div>
+          <table>
+            <thead><tr><th>Producto</th><th>Categoría</th><th>Marca</th><th class="right">Stock</th><th>Vencimiento</th><th class="right">Precio Venta</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="pri">NexGard Spectra 15-30kg</td><td>ANTIPARASITARIO</td><td>Boehringer</td><td class="right num">14</td><td class="num">08/2027</td><td class="right num">S/ 78.00</td><td><span class="badge badge-success">En stock</span></td></tr>
+              <tr><td class="pri">Vacuna Séxtuple Canina</td><td>BIOLÓGICO</td><td>Zoetis</td><td class="right num">4</td><td class="num">02/2027</td><td class="right num">S/ 65.00</td><td><span class="badge badge-warn">Stock bajo</span></td></tr>
+              <tr><td class="pri">Canbo Adulto Cordero 15kg</td><td>ALIMENTOS</td><td>Canbo</td><td class="right num">8</td><td class="num">11/2027</td><td class="right num">S/ 165.00</td><td><span class="badge badge-success">En stock</span></td></tr>
+              <tr><td class="pri">Meloxicam Inyectable 20ml</td><td>FARMACIA</td><td>Agrovet</td><td class="right num">0</td><td class="num">01/2027</td><td class="right num">S/ 45.00</td><td><span class="badge badge-danger">Agotado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 10. MÉDICO DASHBOARD & ATENCIÓN HCE -->
+  <section class="artboard-wrap" data-screen="10-Medico-HCE">
+    <div class="artboard-label"><span>10</span> Rol Médico — Dashboard Clínico &amp; Atención HCE</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Área Médica</div></div></div>
+          <div class="nav-title">Clínica Veterinaria</div>
+          <div class="nav-list">
+            <div class="nav-item active"><span>Dashboard</span><span class="nav-count">8</span></div>
+            <div class="nav-item"><span>Agenda Médica</span></div>
+            <div class="nav-item"><span>Pacientes</span></div>
+            <div class="nav-item"><span>Triaje / Consulta HCE</span></div>
+            <div class="nav-item"><span>Laboratorio (Órdenes)</span></div>
+            <div class="nav-item"><span>Instituciones</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Dr. Carlos Mendoza</div><div style="font-size:11px;color:#475569">CMVP 12458 · medico@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Dashboard Médico Veterinario</h1><p>Resumen de pacientes citados, en espera y atenciones del día</p></div>
+          <span class="badge badge-info">8 atenciones registradas</span>
+        </div>
+        <div class="grid-3">
+          <div class="kpi-card"><div><div class="kpi-label">En Espera</div><div class="kpi-val" style="color:#D97706">3</div><div class="kpi-sub">En Sala: 2 · Programadas: 1</div></div><div class="kpi-icon">◷</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">En Consultorio</div><div class="kpi-val" style="color:#0F9EDA">2</div><div class="kpi-sub">HCE Abiertas: 2</div></div><div class="kpi-icon">+</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Consulta Terminada</div><div class="kpi-val" style="color:#059669">5</div><div class="kpi-sub">Recetas Emitidas: 4</div></div><div class="kpi-icon">✓</div></div>
+        </div>
+        <div class="split-med">
+          <div class="card">
+            <div class="card-title">Pacientes del Día</div>
+            <table>
+              <thead><tr><th>Hora</th><th>Paciente / Tutor</th><th>Motivo</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td class="num">09:15 AM</td><td class="pri">Maya (Chihuahua) · Monica Mejia</td><td>Control Post-Op</td><td><span class="badge badge-info">En Consultorio</span></td></tr>
+                <tr><td class="num">09:45 AM</td><td class="pri">Rocky (Bulldog) · Nelson Vilela</td><td>Ecografía Abdominal</td><td><span class="badge badge-warn">En Espera</span></td></tr>
+                <tr><td class="num">10:20 AM</td><td class="pri">Lina (Cruzado) · Carlos Ruiz</td><td>Dermatitis Alérgica</td><td><span class="badge badge-success">Terminada</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Triaje &amp; Atención HCE · Maya (#049)</div>
+            <div class="card-sub">Peso: 3.2 kg · Temp: 38.4 °C · FC: 112 lpm</div>
+            <div class="row-kv"><span>Diagnóstico</span><strong>Control postoperatorio favorable</strong></div>
+            <div class="row-kv"><span>Receta Médica</span><span>Meloxicam 0.1 mg/kg c/24h x 3d</span></div>
+            <div class="row-kv"><span>Laboratorio</span><span>Hemograma Completo · VetDiagnóstico</span></div>
+            <div class="btn btn-primary" style="padding:11px">Guardar HCE y Enviar Orden a Caja</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 11. GROOMING KANBAN -->
+  <section class="artboard-wrap" data-screen="11-Grooming-Kanban">
+    <div class="artboard-label"><span>11</span> Rol Grooming — Sala de Baños y Cortes (Kanban)</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Área Estética</div></div></div>
+          <div class="nav-title">Grooming</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Dashboard</span></div>
+            <div class="nav-item"><span>Baños</span></div>
+            <div class="nav-item active"><span>Baños y Cortes</span></div>
+            <div class="nav-item"><span>Programadas</span></div>
+            <div class="nav-item"><span>Observaciones / Incidencias</span></div>
+            <div class="nav-item"><span>Mascotas</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Carlos Ramos</div><div style="font-size:11px;color:#475569">grooming@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Sala de Baños y Cortes</h1><p>Flujo en vivo: En Canil → En Tina → Listo → Entregado</p></div>
+          <span class="badge badge-info">Turno Sede La Perla</span>
+        </div>
+        <div class="grid-4">
+          <div class="kpi-card"><div><div class="kpi-label">En Canil</div><div class="kpi-val" style="color:#D97706">2</div><div class="kpi-sub">Por iniciar lavado</div></div><div class="kpi-icon">1</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">En Tina / Mesa</div><div class="kpi-val" style="color:#0F9EDA">2</div><div class="kpi-sub">Temporizador activo</div></div><div class="kpi-icon">2</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Listos</div><div class="kpi-val" style="color:#059669">1</div><div class="kpi-sub">Perfumados</div></div><div class="kpi-icon">3</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Entregados</div><div class="kpi-val" style="color:#7C3AED">4</div><div class="kpi-sub">Completados hoy</div></div><div class="kpi-icon">4</div></div>
+        </div>
+        <div class="grid-4">
+          <div class="card"><div class="card-title">EN CANIL (2)</div><div class="kanban-item"><strong>Kira (Mestizo)</strong><span style="font-size:12px;color:#475569">Baño Spa · 09:40 AM</span><span class="badge badge-warn" style="width:max-content">Canil #02</span></div><div class="kanban-item"><strong>Penny (Mestizo)</strong><span style="font-size:12px;color:#475569">Corte de Raza · 10:00 AM</span><span class="badge badge-warn" style="width:max-content">Canil #04</span></div></div>
+          <div class="card"><div class="card-title">EN TINA (2)</div><div class="kanban-item"><strong>Pelusa (Poodle)</strong><span style="font-size:12px;color:#475569">Corte + Limpieza Oídos</span><span class="badge badge-info" style="width:max-content">Tina #01 · 18 min</span></div><div class="kanban-item"><strong>Zeus (Husky)</strong><span style="font-size:12px;color:#475569">Deslanado Doble Capa</span><span class="badge badge-info" style="width:max-content">Mesa #02 · 26 min</span></div></div>
+          <div class="card"><div class="card-title">LISTO (1)</div><div class="kanban-item"><strong>Toby (Shih Tzu)</strong><span style="font-size:12px;color:#475569">Baño Medicado</span><span class="badge badge-success" style="width:max-content">Avisar a Liliana</span></div></div>
+          <div class="card"><div class="card-title">ENTREGADO (2)</div><div class="kanban-item"><strong>Drako (Grande)</strong><span style="font-size:12px;color:#475569">Baño Simple + Uñas</span><span class="badge badge-violet" style="width:max-content">Entregado 09:25</span></div><div class="kanban-item"><strong>Chiri (Mediano)</strong><span style="font-size:12px;color:#475569">Baño Higiénico</span><span class="badge badge-violet" style="width:max-content">Entregado 09:50</span></div></div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 12. MOVILIDAD / CHOFER -->
+  <section class="artboard-wrap" data-screen="12-Chofer-Movilidad">
+    <div class="artboard-label"><span>12</span> Rol Movilidad / Chofer — Hoja de Ruta Pet Taxi</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Movilidad Pet Taxi</div></div></div>
+          <div class="nav-title">Logística</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Dashboard</span></div>
+            <div class="nav-item active"><span>Ruta Diaria</span><span class="nav-count">6</span></div>
+            <div class="nav-item"><span>Recojos</span></div>
+            <div class="nav-item"><span>Entregas</span></div>
+            <div class="nav-item"><span>Calendario</span></div>
+            <div class="nav-item"><span>Observaciones</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Jorge Huamán</div><div style="font-size:11px;color:#475569">movilidad@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Dashboard de Movilidad &amp; Hoja de Ruta</h1><p>Resumen de recojos, entregas en ruta y cobros domiciliarios</p></div>
+          <span class="badge badge-info">6 paradas registradas</span>
+        </div>
+        <div class="grid-3">
+          <div class="kpi-card"><div><div class="kpi-label">Pendientes</div><div class="kpi-val" style="color:#D97706">2</div><div class="kpi-sub">Recojos: 1 · Entregas: 1</div></div><div class="kpi-icon">◷</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">En Ruta</div><div class="kpi-val" style="color:#0F9EDA">1</div><div class="kpi-sub">En camino / En puerta / A bordo</div></div><div class="kpi-icon">🚐</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Completadas</div><div class="kpi-val" style="color:#059669">3</div><div class="kpi-sub">Listas: 3 / 6 paradas</div></div><div class="kpi-icon">✓</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Paradas de Hoja de Ruta · Unidad Pet Taxi #01</div>
+          <table>
+            <thead><tr><th>Tipo / Hora</th><th>Mascota &amp; Tutor</th><th>Dirección / Distrito</th><th class="right">Cobro</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="num">RECOJO · 08:30</td><td class="pri">Luna · Milagros Zapata</td><td>Av. La Marina 2140 · San Miguel</td><td class="right num">S/ 25.00</td><td><span class="badge badge-success">ENTREGADO</span></td></tr>
+              <tr><td class="num">RECOJO · 09:45</td><td class="pri">Rocky · Nelson Vilela</td><td>Jr. Ayacucho 412 · La Perla</td><td class="right num">S/ 20.00</td><td><span class="badge badge-info">A BORDO</span></td></tr>
+              <tr><td class="num">ENTREGA · 11:00</td><td class="pri">Toby · Liliana Humala</td><td>Av. Costanera 1420 · La Perla</td><td class="right num">S/ 20.00</td><td><span class="badge badge-warn">PENDIENTE COBRO</span></td></tr>
+              <tr><td class="num">ENTREGA · 12:15</td><td class="pri">Kiara · Tania Agustini</td><td>Av. Oscar Benavides 980 · Bellavista</td><td class="right num">PAGADO</td><td><span class="badge badge-warn">PROGRAMADO</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 13. AGENDA & RECORDATORIOS -->
+  <section class="artboard-wrap" data-screen="13-Agenda-Recordatorios">
+    <div class="artboard-label"><span>13</span> Rol Counter — Agenda de Citas &amp; Recordatorios</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Counter La Perla</div></div></div>
+          <div class="nav-title">Recepción &amp; Agenda</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Sala de Espera</span></div>
+            <div class="nav-item active"><span>Calendario / Agenda</span></div>
+            <div class="nav-item"><span>Listado de Citas</span></div>
+            <div class="nav-item"><span>Recordatorios</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Lucía Paredes</div><div style="font-size:11px;color:#475569">counter@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Agenda de Citas &amp; Recordatorios</h1><p>Calendario multi-área (Consultorio, Grooming y Movilidad)</p></div>
+          <span class="btn btn-primary">+ Nueva Cita</span>
+        </div>
+        <div class="card">
+          <div class="card-title">Citas Programadas y Recordatorios Automáticos</div>
+          <table>
+            <thead><tr><th>Fecha / Hora</th><th>Paciente &amp; Tutor</th><th>Servicio</th><th>Área</th><th>Recordatorio WhatsApp</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="num">Hoy 09:30 AM</td><td class="pri">Luna · Milagros Zapata</td><td>Vacunación Séxtuple</td><td>Médica</td><td><span class="badge badge-success">Enviado</span></td><td><span class="badge badge-info">En atención</span></td></tr>
+              <tr><td class="num">Hoy 11:00 AM</td><td class="pri">Zeus · Carlos Ramos</td><td>Spa &amp; Deslanado</td><td>Grooming</td><td><span class="badge badge-success">Enviado</span></td><td><span class="badge badge-warn">Programada</span></td></tr>
+              <tr><td class="num">Mañana 10:00 AM</td><td class="pri">Maya · Monica Mejia</td><td>Control Post-Op</td><td>Médica</td><td><span class="badge badge-warn">Pendiente</span></td><td><span class="badge badge-warn">Programada</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 14. MASCOTAS & HISTORIA CLÍNICA -->
+  <section class="artboard-wrap" data-screen="14-Mascotas-Detalle">
+    <div class="artboard-label"><span>14</span> Mascotas — Ficha Clínica &amp; Preventivos</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Pacientes</div></div></div>
+          <div class="nav-title">Mascotas</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Directorio Mascotas</span></div>
+            <div class="nav-item active"><span>Ficha Mascota (HC #049)</span></div>
+            <div class="nav-item"><span>Vacunas &amp; Antiparasitarios</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Dr. Carlos Mendoza</div><div style="font-size:11px;color:#475569">medico@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Maya · HC #049</h1><p>Canino · Chihuahua · Hembra · 6 años · 3.2 kg · Tutor: Monica Mejia</p></div>
+          <span class="badge badge-success">Paciente Activo · Esterilizada</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Vacunación y Desparasitación</div>
+            <table>
+              <thead><tr><th>Preventivo</th><th>Fecha Aplicación</th><th>Próxima Dosis</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td class="pri">Séxtuple Anual</td><td class="num">15/10/2026</td><td class="num">15/10/2027</td><td><span class="badge badge-success">Al día</span></td></tr>
+                <tr><td class="pri">Antirrábica</td><td class="num">15/10/2026</td><td class="num">15/10/2027</td><td><span class="badge badge-success">Al día</span></td></tr>
+                <tr><td class="pri">NexGard 2-4 kg</td><td class="num">11/11/2026</td><td class="num">11/12/2026</td><td><span class="badge badge-warn">Por renovar</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Historial de Atenciones</div>
+            <div class="row-kv"><span>11/11/2026 · Consulta General</span><span class="badge badge-info">Dr. Mendoza</span></div>
+            <div class="row-kv"><span>25/10/2026 · Baño Hipoalergénico</span><span class="badge badge-violet">Grooming</span></div>
+            <div class="row-kv"><span>15/10/2026 · Vacunación Anual</span><span class="badge badge-success">Completada</span></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 15. MÉDICO LABORATORIO & INSTITUCIONES -->
+  <section class="artboard-wrap" data-screen="15-Medico-Laboratorio">
+    <div class="artboard-label"><span>15</span> Rol Médico — Laboratorio &amp; Convenios</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Área Médica</div></div></div>
+          <div class="nav-title">Laboratorio</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Dashboard Médico</span></div>
+            <div class="nav-item active"><span>Órdenes y Resultados</span></div>
+            <div class="nav-item"><span>Instituciones / Convenios</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Dr. Carlos Mendoza</div><div style="font-size:11px;color:#475569">medico@aipets.pe</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Órdenes de Laboratorio Clínico</h1><p>Seguimiento de muestras internas y laboratorios aliados</p></div>
+          <span class="btn btn-primary">+ Nueva Orden de Examen</span>
+        </div>
+        <div class="card">
+          <div class="card-title">Bandeja de Exámenes Auxiliares</div>
+          <table>
+            <thead><tr><th>Orden</th><th>Paciente</th><th>Examen Solicitado</th><th>Laboratorio</th><th>Fecha</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="num pri">LAB-1042</td><td>Maya (#049)</td><td>Hemograma Completo + Bioquímica</td><td>VetDiagnóstico Perú</td><td class="num">12/12/2026</td><td><span class="badge badge-info">En proceso</span></td></tr>
+              <tr><td class="num pri">LAB-1041</td><td>Rocky (#221)</td><td>Ecografía Abdominal Doppler</td><td>Interno AI Pets</td><td class="num">12/12/2026</td><td><span class="badge badge-success">Resultado listo</span></td></tr>
+              <tr><td class="num pri">LAB-1039</td><td>Kira (#3439)</td><td>Raspado Cutáneo Micológico</td><td>Lab. San Marcos Vet</td><td class="num">10/12/2026</td><td><span class="badge badge-success">Entregado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- 16. SUGERENCIAS E INCIDENCIAS -->
+  <section class="artboard-wrap" data-screen="16-Sugerencias">
+    <div class="artboard-label"><span>16</span> Transversal — Buzón de Sugerencias e Incidencias</div>
+    <div class="screen">
+      <aside class="sidebar">
+        <div>
+          <div class="brand"><div class="brand-icon">+</div><div><div class="display" style="font-weight:800;font-size:16px">AI Pets</div><div style="font-size:11px;color:#94A3B8">Calidad Interna</div></div></div>
+          <div class="nav-title">Gestión Interna</div>
+          <div class="nav-list">
+            <div class="nav-item"><span>Dashboard</span></div>
+            <div class="nav-item active"><span>Sugerencias</span><span class="nav-count">4</span></div>
+          </div>
+        </div>
+        <div class="user-box"><div style="font-weight:700">Equipo AI Pets</div><div style="font-size:11px;color:#475569">La Perla &amp; San Miguel</div></div>
+      </aside>
+      <main class="workspace">
+        <div class="page-header">
+          <div><h1>Sugerencias y Mejora Continua</h1><p>Reportes operativos enviados por personal de todas las áreas</p></div>
+          <span class="btn btn-primary">+ Registrar Sugerencia</span>
+        </div>
+        <div class="card">
+          <div class="card-title">Bandeja de Sugerencias por Área</div>
+          <table>
+            <thead><tr><th>Fecha</th><th>Área</th><th>Remitente</th><th>Título</th><th>Prioridad</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="num">12/12/2026</td><td>Grooming</td><td>Carlos Ramos</td><td class="pri">Reposición de shampoo hipoalergénico</td><td><span class="badge badge-danger">Alta</span></td><td><span class="badge badge-warn">Pendiente</span></td></tr>
+              <tr><td class="num">11/12/2026</td><td>Movilidad</td><td>Jorge Huamán</td><td class="pri">Actualizar tarifa zona Callao Norte</td><td><span class="badge badge-info">Media</span></td><td><span class="badge badge-success">Revisado</span></td></tr>
+              <tr><td class="num">10/12/2026</td><td>Counter</td><td>Lucía Paredes</td><td class="pri">Atajo rápido para pago mixto Yape/Efectivo</td><td><span class="badge badge-info">Media</span></td><td><span class="badge badge-success">Implementado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <style>
+    .proto-bar {
+      position: sticky; top: 14px; z-index: 50; width: 1440px;
+      background: rgba(15, 23, 42, 0.94); color: #fff; border-radius: 16px;
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22); backdrop-filter: blur(8px);
+    }
+    .proto-bar button {
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #fff;
+    }
+    .proto-bar button.active { background: #0F9EDA; border-color: #0F9EDA; }
+    .btn, .nav-item { cursor: pointer; transition: opacity .15s ease, transform .1s ease; }
+    .btn:hover, .nav-item:hover { opacity: 0.9; }
+    .screen-hidden { display: none !important; }
+  </style>
+
+  <script>
+    (function () {
+      const screens = Array.from(document.querySelectorAll('section.artboard-wrap[data-screen]'));
+      let protoMode = false;
+      let activeScreen = '01-Login-Personal';
+
+      const bar = document.createElement('div');
+      bar.className = 'proto-bar';
+      bar.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px">
+          <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px">AI Pets · 16 Vistas</strong>
+          <span id="proto-status" style="font-size:11px;color:#94A3B8">Haz clic en cualquier botón o menú lateral para navegar</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" id="btn-mode-all" class="active">Todas las Vistas (para Figma)</button>
+          <button type="button" id="btn-mode-proto">Modo Prototipo Interactivo</button>
+        </div>
+      `;
+      document.body.prepend(bar);
+
+      const routeMap = [
+        [/iniciar sesi/i, '02-Verificacion-OTP'],
+        [/confirmar e ingresar/i, '03-Admin-Dashboard'],
+        [/volver al login|cerrar sesi/i, '01-Login-Personal'],
+        [/^admin$/i, '03-Admin-Dashboard'],
+        [/^counter$/i, '05-Counter-POS'],
+        [/^(m[eé]dico|doctor)$/i, '10-Medico-HCE'],
+        [/^groomer$/i, '11-Grooming-Kanban'],
+        [/movilidad|chofer|ruta diaria|recojos|entregas/i, '12-Chofer-Movilidad'],
+        [/personal/i, '04-Admin-Personal'],
+        [/venta pos|pos/i, '05-Counter-POS'],
+        [/cuadre|comprobantes|caja|cuentas activas|presupuestos/i, '06-Counter-Caja'],
+        [/sala de espera|recepci/i, '07-Sala-de-Espera'],
+        [/clientes|tutores|volver/i, '08-Clientes-Detalle'],
+        [/inventario|productos|lotes|proveedores|compras/i, '09-Inventario-Proveedores'],
+        [/triaje|hce|consulta|dashboard m[eé]dico|agenda m[eé]dica|pacientes/i, '10-Medico-HCE'],
+        [/ba[ñn]os|cortes|grooming|sala de ba/i, '11-Grooming-Kanban'],
+        [/calendario|agenda|listado|recordatorios/i, '13-Agenda-Recordatorios'],
+        [/mascotas|ficha mascota|vacunas/i, '14-Mascotas-Detalle'],
+        [/laboratorio|instituciones|[oó]rdenes y resultados/i, '15-Medico-Laboratorio'],
+        [/sugerencias/i, '16-Sugerencias'],
+        [/dashboard/i, '03-Admin-Dashboard']
+      ];
+
+      function goTo(screenId) {
+        const target = screens.find(s => s.dataset.screen === screenId);
+        if (!target) return;
+        activeScreen = screenId;
+        document.getElementById('proto-status').textContent = 'Vista activa: ' + screenId;
+        if (protoMode) {
+          screens.forEach(s => s.classList.toggle('screen-hidden', s.dataset.screen !== screenId));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          screens.forEach(s => s.classList.remove('screen-hidden'));
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.getElementById('btn-mode-all').onclick = () => {
+        protoMode = false;
+        document.getElementById('btn-mode-all').classList.add('active');
+        document.getElementById('btn-mode-proto').classList.remove('active');
+        screens.forEach(s => s.classList.remove('screen-hidden'));
+      };
+      document.getElementById('btn-mode-proto').onclick = () => {
+        protoMode = true;
+        document.getElementById('btn-mode-proto').classList.add('active');
+        document.getElementById('btn-mode-all').classList.remove('active');
+        goTo(activeScreen);
+      };
+
+      document.querySelectorAll('.btn, .nav-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const txt = (el.textContent || '').trim();
+          for (const [rx, dest] of routeMap) {
+            if (rx.test(txt)) {
+              goTo(dest);
+              break;
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
